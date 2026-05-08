@@ -1,0 +1,19 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Receipt {
+  id         String   @id @default(cuid())
+  merchant   String
+  date       String
+  total      Float
+  rawJson    Json
+  corrected  Json
+  createdAt  DateTime @default(now())
+}
